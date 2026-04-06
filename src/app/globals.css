@@ -1,94 +1,184 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── SainikPath Brand Tokens ── */
+    --color-primary:    #1B3A6B;          /* Navy Blue */
+    --color-accent:     #C9A84C;          /* Brass Gold */
+    --color-bg:         #F5F2EC;          /* Parchment */
+    --color-dark:       #0F2347;          /* Midnight Navy */
+    --color-text:       #1B3A6B;          /* body on light bg */
+    --color-text-light: #F5F2EC;          /* text on dark bg */
+    --color-card:       #FFFFFF;          /* card bg */
+    --color-border:     rgba(27,58,107,0.15);
+
+    /* shadcn/ui compat tokens */
+    --background:       35 17% 93%;       /* #F5F2EC parchment */
+    --foreground:       220 62% 26%;      /* #1B3A6B navy */
+    --card:             0 0% 100%;
+    --card-foreground:  220 62% 26%;
+    --popover:          0 0% 100%;
+    --popover-foreground: 220 62% 26%;
+    --primary:          220 62% 26%;      /* #1B3A6B */
+    --primary-foreground: 0 0% 100%;
+    --secondary:        35 17% 93%;
+    --secondary-foreground: 220 62% 26%;
+    --muted:            35 12% 88%;
+    --muted-foreground: 220 20% 48%;
+    --accent:           40 55% 55%;       /* #C9A84C */
+    --accent-foreground: 220 77% 16%;     /* #0F2347 */
+    --destructive:      0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border:           220 62% 85%;
+    --input:            220 62% 88%;
+    --ring:             220 62% 26%;
+    --radius:           0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
-@layer base {
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-  }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+/* ── Prose styling for article content ── */
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: #1B3A6B;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #1B3A6B;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+  color: #374151;
+  line-height: 1.8;
+}
+
+.prose strong {
+  color: #1B3A6B;
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+  color: #374151;
+  line-height: 1.7;
+}
+
+.prose blockquote {
+  border-left: 3px solid #C9A84C;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #6b7280;
+  margin: 1.5rem 0;
+}
+
+/* ── Mentor Note image block ── */
+.mentor-note-block {
+  background: #FAFAF7;
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 4px;
+  padding: 1rem;
+  position: relative;
+  margin: 2rem 0;
+}
+
+.mentor-note-block img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: rotate(-0.5deg);
+}
+
+.mentor-note-block .pin-icon {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  color: #C9A84C;
+}
+
+.mentor-note-block caption,
+.mentor-note-block figcaption {
+  display: block;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ── Pull-quote highlight block ── */
+.highlight-quote {
+  border-left: 4px solid #C9A84C;
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+}
+
+.highlight-quote blockquote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #1B3A6B;
+  line-height: 1.6;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.highlight-quote cite {
+  display: block;
+  font-size: 0.8rem;
+  color: #C9A84C;
+  font-style: normal;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Section dividers ── */
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(201,168,76,0.3);
 }
