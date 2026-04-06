@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import RequestSessionButton from '@/components/RequestSessionButton'
 import { SEED_MENTORS, SEED_SESSIONS, SEED_ARTICLES, SEED_SUCCESS_STORIES } from '@/lib/data/seed'
+import { specStyle } from '@/lib/data/specializations'
 
 interface PageProps {
   params: { id: string }
@@ -116,6 +117,20 @@ export default function MentorProfilePage({ params }: PageProps) {
                 </div>
               </div>
 
+              {/* Areas of Expertise */}
+              {mentor.specializations && mentor.specializations.length > 0 && (
+                <div className="rounded-lg border border-gray-100 bg-white p-6">
+                  <h2 className="text-base font-bold text-[#1B3A6B] mb-4">Areas of Expertise</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {mentor.specializations.map((s) => (
+                      <span key={s} className="rounded-full px-3 py-1 text-xs font-semibold" style={specStyle(s)}>
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Success Story preview (recommended candidates only) */}
               {successStory && (
                 <div className="rounded-lg border border-gray-100 bg-white p-6" style={{ borderLeft: '3px solid #1B3A6B' }}>
@@ -154,9 +169,16 @@ export default function MentorProfilePage({ params }: PageProps) {
                         className="group flex items-start justify-between gap-4 py-4 first:pt-0 hover:bg-gray-50/50 -mx-2 px-2 rounded-md transition-colors"
                       >
                         <div className="flex-1 min-w-0">
-                          <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#1B3A6B' }}>
-                            {article.category}
-                          </span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#1B3A6B' }}>
+                              {article.category}
+                            </span>
+                            {article.specialization && (
+                              <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={specStyle(article.specialization)}>
+                                {article.specialization}
+                              </span>
+                            )}
+                          </div>
                           <p className="text-sm font-semibold text-[#1B3A6B] mt-0.5 leading-snug group-hover:text-[#1B3A6B] transition-colors">
                             {article.title}
                           </p>

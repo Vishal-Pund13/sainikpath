@@ -8,6 +8,7 @@ const footerColumns = [
       { label: 'Mentor Directory', href: '/mentors' },
       { label: 'Success Stories', href: '/success-stories' },
       { label: 'Knowledge Hub', href: '/knowledge' },
+      { label: 'Weekend Sessions', href: '/sessions' },
       { label: 'Become a Mentor', href: '/become-a-mentor' },
       { label: 'About', href: '/about' },
     ],

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Star } from 'lucide-react'
 import { toast } from 'sonner'
+import { specStyle } from '@/lib/data/specializations'
 
 interface MentorCardProps {
   id: string
@@ -12,6 +13,7 @@ interface MentorCardProps {
   entry_type: string
   bio: string
   help_tags: string[]
+  specializations?: string[]
   sessions_count: number
   is_verified: boolean
   mentor_category: 'veteran' | 'recommended'
@@ -21,12 +23,7 @@ interface MentorCardProps {
 }
 
 function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('')
+  return name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
 }
 
 export default function MentorCard({
@@ -36,23 +33,21 @@ export default function MentorCard({
   service,
   entry_type,
   bio,
-  help_tags,
+  specializations = [],
   sessions_count,
   mentor_category,
   mentor_badge,
   one_line_background,
   articles_count = 0,
 }: MentorCardProps) {
-  const visibleTags = help_tags.slice(0, 3)
+  const badgeLabel = mentor_badge ?? (mentor_category === 'veteran' ? 'Verified Veteran' : 'SSB Recommended')
+  const background = one_line_background ?? `${service} · ${entry_type} · ${board_cleared}`
 
   function handleConnect() {
     toast('Coming Soon', {
       description: 'Direct mentor connections launching soon. Join the waitlist!',
     })
   }
-
-  const badgeLabel = mentor_badge ?? (mentor_category === 'veteran' ? 'Verified Veteran' : 'SSB Recommended')
-  const background = one_line_background ?? `${service} · ${entry_type} · ${board_cleared}`
 
   return (
     <div
@@ -97,23 +92,18 @@ export default function MentorCard({
       {/* Bio */}
       <p className="line-clamp-2 text-sm leading-relaxed text-gray-500">{bio}</p>
 
-      {/* Help tags */}
-      {visibleTags.length > 0 && (
+      {/* Specialization pills (up to 3) */}
+      {specializations.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {visibleTags.map((tag) => (
+          {specializations.slice(0, 3).map((s) => (
             <span
-              key={tag}
-              className="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium"
-              style={{ color: '#1B3A6B', border: '1px solid rgba(27,58,107,0.18)' }}
+              key={s}
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              style={specStyle(s)}
             >
-              {tag}
+              {s}
             </span>
           ))}
-          {help_tags.length > 3 && (
-            <span className="inline-flex items-center px-2 py-0.5 text-[11px] text-gray-400">
-              +{help_tags.length - 3} more
-            </span>
-          )}
         </div>
       )}
 

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import MentorCard from '@/components/MentorCard'
+import { SPECIALIZATIONS } from '@/lib/data/specializations'
 import {
   Select,
   SelectContent,
@@ -18,10 +19,10 @@ interface Mentor {
   entry_type: string
   bio: string
   help_tags: string[]
+  specializations?: string[]
   sessions_count: number
   is_verified: boolean
   mentor_category: 'veteran' | 'recommended'
-  is_ambassador?: boolean
 }
 
 interface MentorFilterProps {
@@ -37,18 +38,21 @@ export default function MentorFilter({
   services,
   entryTypes,
 }: MentorFilterProps) {
+  const [selectedSpec, setSelectedSpec] = useState('')
   const [selectedBoard, setSelectedBoard] = useState('')
   const [selectedService, setSelectedService] = useState('')
   const [selectedEntry, setSelectedEntry] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
 
   const hasFilters =
+    selectedSpec !== '' ||
     selectedBoard !== '' ||
     selectedService !== '' ||
     selectedEntry !== '' ||
     selectedCategory !== ''
 
   const filtered = mentors.filter((m) => {
+    if (selectedSpec && !(m.specializations ?? []).includes(selectedSpec)) return false
     if (selectedBoard && m.board_cleared !== selectedBoard) return false
     if (selectedService && m.service !== selectedService) return false
     if (selectedEntry && m.entry_type !== selectedEntry) return false
@@ -57,6 +61,7 @@ export default function MentorFilter({
   })
 
   function clearFilters() {
+    setSelectedSpec('')
     setSelectedBoard('')
     setSelectedService('')
     setSelectedEntry('')
@@ -65,9 +70,46 @@ export default function MentorFilter({
 
   return (
     <div className="w-full">
-      {/* Filter bar */}
+
+      {/* ── Specialization pill row ──────────────────────────────────────────── */}
+      <div className="overflow-x-auto pb-1 mb-6">
+        <div className="flex items-center gap-2 w-max">
+          {/* "All" pill */}
+          <button
+            onClick={() => setSelectedSpec('')}
+            className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors"
+            style={
+              selectedSpec === ''
+                ? { backgroundColor: '#1B3A6B', color: '#ffffff', border: '1px solid #1B3A6B' }
+                : { backgroundColor: '#F5F2EC', color: '#6b7280', border: '1px solid rgba(27,58,107,0.2)' }
+            }
+          >
+            All
+          </button>
+
+          {SPECIALIZATIONS.map((spec) => {
+            const active = selectedSpec === spec
+            return (
+              <button
+                key={spec}
+                onClick={() => setSelectedSpec(active ? '' : spec)}
+                className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                style={
+                  active
+                    ? { backgroundColor: '#1B3A6B', color: '#ffffff', border: '1px solid #1B3A6B' }
+                    : { backgroundColor: '#F5F2EC', color: '#6b7280', border: '1px solid rgba(27,58,107,0.15)' }
+                }
+              >
+                {spec}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* ── Dropdown filter bar ──────────────────────────────────────────────── */}
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:flex-wrap pb-6 border-b border-gray-100">
-        {/* Category filter */}
+
         <div className="flex flex-col gap-1 md:w-48">
           <label className="text-xs font-medium uppercase tracking-wide text-gray-400">
             Mentor Type
@@ -83,7 +125,6 @@ export default function MentorFilter({
           </Select>
         </div>
 
-        {/* Board filter */}
         <div className="flex flex-col gap-1 md:w-56">
           <label className="text-xs font-medium uppercase tracking-wide text-gray-400">
             Board
@@ -94,15 +135,12 @@ export default function MentorFilter({
             </SelectTrigger>
             <SelectContent>
               {boards.map((b) => (
-                <SelectItem key={b} value={b}>
-                  {b}
-                </SelectItem>
+                <SelectItem key={b} value={b}>{b}</SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
 
-        {/* Service filter */}
         <div className="flex flex-col gap-1 md:w-44">
           <label className="text-xs font-medium uppercase tracking-wide text-gray-400">
             Service
@@ -113,15 +151,12 @@ export default function MentorFilter({
             </SelectTrigger>
             <SelectContent>
               {services.map((s) => (
-                <SelectItem key={s} value={s}>
-                  {s}
-                </SelectItem>
+                <SelectItem key={s} value={s}>{s}</SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
 
-        {/* Entry type filter */}
         <div className="flex flex-col gap-1 md:w-44">
           <label className="text-xs font-medium uppercase tracking-wide text-gray-400">
             Entry Type
@@ -132,21 +167,18 @@ export default function MentorFilter({
             </SelectTrigger>
             <SelectContent>
               {entryTypes.map((e) => (
-                <SelectItem key={e} value={e}>
-                  {e}
-                </SelectItem>
+                <SelectItem key={e} value={e}>{e}</SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
 
-        {/* Clear filters */}
         {hasFilters && (
           <button
             onClick={clearFilters}
             className="self-end text-xs text-gray-400 hover:text-[#1B3A6B] transition-colors underline underline-offset-2 pb-2"
           >
-            Clear filters
+            Clear all
           </button>
         )}
       </div>
@@ -156,6 +188,9 @@ export default function MentorFilter({
         Showing{' '}
         <span className="font-semibold text-[#1B3A6B]">{filtered.length}</span>{' '}
         mentor{filtered.length !== 1 ? 's' : ''}
+        {selectedSpec && (
+          <span className="ml-1 text-gray-400">in <span className="font-medium text-[#1B3A6B]">{selectedSpec}</span></span>
+        )}
       </p>
 
       {/* Mentor grid */}
@@ -189,6 +224,7 @@ export default function MentorFilter({
               entry_type={mentor.entry_type}
               bio={mentor.bio}
               help_tags={mentor.help_tags}
+              specializations={mentor.specializations}
               sessions_count={mentor.sessions_count}
               is_verified={mentor.is_verified}
               mentor_category={mentor.mentor_category}

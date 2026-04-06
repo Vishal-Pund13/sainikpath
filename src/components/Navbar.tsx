@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Shield, Menu } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
@@ -15,6 +14,7 @@ const navLinks = [
   { label: 'Mentors', href: '/mentors' },
   { label: 'Stories', href: '/success-stories' },
   { label: 'Knowledge Hub', href: '/knowledge' },
+  { label: 'Sessions', href: '/sessions' },
   { label: 'Become a Mentor', href: '/become-a-mentor' },
   { label: 'About', href: '/about' },
 ];
@@ -84,15 +84,11 @@ export default function Navbar() {
         {/* Mobile: hamburger via Sheet */}
         <div className="md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Open menu"
-                className="text-white hover:bg-white/10"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
+            <SheetTrigger
+              aria-label="Open menu"
+              className="inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-white/10 transition-colors"
+            >
+              <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="right" className="w-72" style={{ backgroundColor: '#1B3A6B', borderLeft: '1px solid rgba(255,255,255,0.1)' }}>
               <div className="flex items-center gap-2 mb-8 mt-2">

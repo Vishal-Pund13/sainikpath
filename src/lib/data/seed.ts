@@ -65,6 +65,7 @@ export const SEED_MENTORS = [
     attempts: 1,
     bio: 'Retired Commander with over 18 years of service in the Indian Navy. Cleared NSB — Coimbatore (INS Agrani) on his very first attempt via CDS entry. After a distinguished career spanning operational and administrative roles, he now dedicates his time to guiding the next generation. Brings unmatched institutional knowledge and a genuine commitment to authentic mentorship.',
     help_tags: ['Naval SSB Prep', 'Personal Interview', 'OLQ Development', 'Career Guidance', 'Leadership'],
+    specializations: ['Geopolitics', 'Defence & Security'],
     sessions_count: 60,
     is_verified: true,
     mentor_category: 'veteran' as const,
@@ -81,6 +82,7 @@ export const SEED_MENTORS = [
     attempts: 2,
     bio: 'Retired Commodore with over 20 years of service in the Indian Navy. Cleared NSB — Coimbatore (INS Agrani) via SSC on his second attempt. Specialises in naval-specific SSB preparation and helping candidates understand what the Navy looks for — beyond the standard prep material.',
     help_tags: ['NSB Specific', 'Naval Knowledge', 'GTO', 'Psychology'],
+    specializations: ['Naval / Maritime Strategy', 'Leadership & Personality Development'],
     sessions_count: 18,
     is_verified: true,
     mentor_category: 'veteran' as const,
@@ -97,6 +99,7 @@ export const SEED_MENTORS = [
     attempts: 1,
     bio: 'Retired Wing Commander with over 22 years of service in the Indian Air Force. Cleared 2 AFSB — Mysore via NDA on first attempt. Helps aspirants understand what AFSB specifically looks for — the pilot aptitude component, PABT, and how the Air Force assessment philosophy differs fundamentally from Army SSB.',
     help_tags: ['AFSB Specific', 'Pilot Aptitude', 'Psychology', 'GTO'],
+    specializations: ['Air Power & Aerospace', 'Current Affairs & GK'],
     sessions_count: 45,
     is_verified: true,
     mentor_category: 'veteran' as const,
@@ -114,6 +117,7 @@ export const SEED_MENTORS = [
     attempts: 2,
     bio: 'SSB recommended via NDA — awaiting joining at IMA. Cleared 11 SSB Allahabad on his second attempt after a heartbreaking conference out on the first. His journey taught him that the SSB is not a skills test — it\'s a personality assessment. Guides aspirants on GTO, self-description, and how to genuinely prepare rather than perform.',
     help_tags: ['GTO', 'Psychology', 'PI', 'Current Affairs'],
+    specializations: ['SSB Prep', 'Psychology & PPDT'],
     sessions_count: 14,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -130,6 +134,7 @@ export const SEED_MENTORS = [
     attempts: 1,
     bio: 'SSB recommended via AFCAT — medically discharged after 8 months of training due to an injury. Cleared 1 AFSB Dehradun on first attempt. Expertise in PPDT, lecturette, and Command Task. Mentors aspirants preparing for AFCAT entries and helps them understand the nuances of AFSB that coaching institutes miss.',
     help_tags: ['PPDT', 'Lecturette', 'Command Task', 'Psychology'],
+    specializations: ['Current Affairs & GK', 'Geopolitics', 'SSB Prep'],
     sessions_count: 9,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -146,6 +151,7 @@ export const SEED_MENTORS = [
     attempts: 3,
     bio: 'SSB recommended via CDS — medically discharged after 2 years of service due to a medical condition. It took three attempts at NSB Visakhapatnam — but each failure taught him something the previous attempt could not. Specialises in helping candidates understand the psychology battery and develop genuine self-awareness rather than rehearsed answers.',
     help_tags: ['Psychology', 'TAT', 'WAT', 'SRT', 'SDT'],
+    specializations: ['Naval / Maritime Strategy', 'Current Affairs & GK'],
     sessions_count: 22,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -162,6 +168,7 @@ export const SEED_MENTORS = [
     attempts: 1,
     bio: 'SSB recommended via TGC — left IMA during training due to a medical condition. Cleared 20 SSB Bhopal on first attempt. Focuses on helping aspirants develop genuine OLQ awareness and build authentic leadership qualities rather than memorising the textbook list of 15 traits.',
     help_tags: ['OLQ', 'GTO', 'Command Task', 'PI'],
+    specializations: ['Indian Military History', 'Leadership & Personality Development'],
     sessions_count: 31,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -178,6 +185,7 @@ export const SEED_MENTORS = [
     attempts: 2,
     bio: 'SSB recommended via NDA — currently awaiting joining at IMA. Cleared 17 SSB Bangalore on her second attempt. Passionate about mentoring aspirants — especially women candidates — on the personal interview, WAT/TAT, and how to walk into the SSB as yourself rather than a performance.',
     help_tags: ['Personal Interview', 'WAT', 'TAT', 'Confidence Building'],
+    specializations: ['SSB Prep', 'Psychology & PPDT'],
     sessions_count: 7,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -194,6 +202,7 @@ export const SEED_MENTORS = [
     attempts: 1,
     bio: 'SSB recommended via CDS — medically discharged during pre-commission medical after clearing 31 SSB Kapurthala on first attempt. Guides aspirants — especially women candidates — through SSB with a focus on confidence, authenticity, and practical preparation that works in the actual board environment.',
     help_tags: ['Psychology', 'Personal Interview', 'Self Development', 'Confidence'],
+    specializations: ['Leadership & Personality Development', 'Psychology & PPDT'],
     sessions_count: 12,
     is_verified: true,
     mentor_category: 'recommended' as const,
@@ -215,6 +224,7 @@ export const SEED_ARTICLES = [
     read_time: '8 min read',
     published_at: '2024-12-18',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `My first attempt at 1 SSB Allahabad was textbook. I had practiced every GTO task, memorized model answers for PI questions, knew the differences between all officer-like qualities. I was "prepared."
 
 And I was conferenced out on Day 5.
@@ -257,6 +267,7 @@ Be real. Be prepared. But most importantly, be genuinely ready to serve.`,
     read_time: '7 min read',
     published_at: '2025-01-08',
     thumbnail_url: null,
+    specialization: 'Leadership & Personality Development',
     content: `Walk into any SSB coaching class in India and within the first hour, you\'ll have a handout listing the 15 Officer Like Qualities. Effective Intelligence, Reasoning Ability, Organising Ability, Power of Expression, Social Adaptability, Cooperation, Sense of Responsibility, Initiative, Self-Confidence, Speed of Decision, Ability to Influence the Group, Liveliness, Determination, Courage, and Stamina.
 
 Most aspirants try to demonstrate these traits. This is a fundamental mistake.
@@ -297,6 +308,7 @@ The aspirants who get recommended are not the ones who prepared the hardest for 
     read_time: '10 min read',
     published_at: '2024-12-10',
     thumbnail_url: null,
+    specialization: 'Psychology & PPDT',
     content: `The Picture Perception and Discussion Test (PPDT) is one of the most misunderstood tests in the SSB process. Most aspirants prepare for it by practising story writing and trying to talk loudly during the discussion. Both approaches miss the point entirely.
 
 ## What Is PPDT Actually Testing?
@@ -350,6 +362,7 @@ Ask yourself after a group discussion: Did the group reach a better outcome beca
     read_time: '6 min read',
     published_at: '2025-02-05',
     thumbnail_url: null,
+    specialization: 'Current Affairs & GK',
     content: `The Union Budget 2025-26 is critical knowledge for any SSB aspirant. The Personal Interview, GD, and lecturette will inevitably touch on India's defence preparedness, and the budget numbers tell a clear story.
 
 ## Key Defence Budget Figures 2025-26
@@ -390,6 +403,7 @@ Show that you understand the *why* behind the numbers, not just the numbers them
     read_time: '12 min read',
     published_at: '2024-11-28',
     thumbnail_url: null,
+    specialization: 'Psychology & PPDT',
     content: `After three SSB attempts and finally getting recommended at NSB Visakhapatnam, I can say with confidence: the psychology tests are both the most feared and the most misunderstood part of SSB.
 
 Let me break down each test and what actually matters.
@@ -440,6 +454,7 @@ Write honestly. Write about real growth areas too — the SDT that claims perfec
     read_time: '6 min read',
     published_at: '2025-01-14',
     thumbnail_url: null,
+    specialization: 'Current Affairs & GK',
     content: `Most SSB aspirants approach current affairs the wrong way. They open a monthly magazine, read headlines, and try to memorise facts. Then in the PI, when the interviewing officer asks "what do you think about the situation in the Indo-Pacific?", they recite facts at the interviewer and wait for approval.
 
 The IO doesn't want your recitation. They want to see how you process information and form views.
@@ -480,6 +495,7 @@ When asked about a current topic:
     read_time: '9 min read',
     published_at: '2024-11-15',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `The Personal Interview is the most variable part of SSB. Some candidates get 45 minutes of intense grilling on current affairs. Others spend most of the time talking about their childhood village. One of my friends was asked to explain cricket scoring to his interviewing officer for 20 minutes.
 
 The format varies because the PI isn't a quiz. It's a conversation designed to answer one question: "Is this person genuine?"
@@ -521,6 +537,7 @@ The PIQ is filled on Day 1. It's the foundation of your PI. Key sections:
     read_time: '7 min read',
     published_at: '2024-10-15',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `When I decided to appear for NDA, I was told a lot of things. That the assessors mark women differently. That you need to act "more like an officer" (code for: more masculine). That the competition was harder because of quotas. That physical tests would be calibrated unfairly.
 
 Almost none of this turned out to be true.
@@ -557,6 +574,7 @@ Be the most genuine, prepared version of yourself. That is what the SSB is tryin
     read_time: '8 min read',
     published_at: '2024-09-22',
     thumbnail_url: null,
+    specialization: 'Air Power & Aerospace',
     content: `Most Air Force aspirants walk into the AFSB expecting an SSB. They've read the guides, practised GTO tasks, done mock PIs. Then they get screened out on Day 1, or they make it through but miss something fundamental that costs them the final recommendation.
 
 The AFSB is a fundamentally different assessment from the Army's SSB. Understanding this difference is not optional.
@@ -600,6 +618,7 @@ The Air Force wants officers who think like engineers and lead like commanders. 
     read_time: '6 min read',
     published_at: '2025-01-20',
     thumbnail_url: null,
+    specialization: 'Naval / Maritime Strategy',
     content: `I have been on both sides of the SSB. I was once a young aspirant trying to clear NSB Coimbatore. Later, in my service, I interacted with officers at every level — junior, mid-career, and senior — and I observed, very clearly, which OLQs actually separated the excellent officers from the average ones.
 
 Here is what I observed.
@@ -630,6 +649,7 @@ The SSB is a window, not a stage. Build the person. The assessment will follow.`
     read_time: '11 min read',
     published_at: '2024-10-30',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `Group Testing Officer (GTO) tasks span two days and include nine distinct activities. Most aspirants focus intensely on their individual performance in each task. This is exactly wrong.
 
 ## The Core Principle
@@ -684,6 +704,7 @@ They don't dominate. They don't perform. They lead — which means enabling othe
     read_time: '9 min read',
     published_at: '2025-02-10',
     thumbnail_url: null,
+    specialization: 'Psychology & PPDT',
     content: `The PPDT lasts under 20 minutes. But in those 20 minutes, the assessors collect more usable data about your group dynamics than in any other single test. Here is what they are actually watching — and what most coaching institutes will never tell you.
 
 ## What happens in the room
@@ -727,6 +748,7 @@ The core insight: your job in the PPDT is not to win. It is to help the group su
     read_time: '7 min read',
     published_at: '2025-02-20',
     thumbnail_url: null,
+    specialization: 'Current Affairs & GK',
     content: `Current affairs is the part of SSB preparation that most people either over-prepare or completely ignore. I was in the second camp until three weeks before my CDS II examination date.
 
 This is the schedule I built. It is not glamorous. It worked.
@@ -774,6 +796,7 @@ That exchange lasted 12 minutes out of a 45-minute PI. It would not have been po
     read_time: '10 min read',
     published_at: '2025-03-01',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `The Group Planning Exercise is given to your group as a physical scenario — a map, a situation, limited resources, multiple problems, a time constraint. You must discuss as a group and arrive at a solution.
 
 It sounds like a logistics problem. It is actually a leadership and communication assessment.
@@ -1018,6 +1041,7 @@ Prepare for SSB. But more importantly, prepare for life. The board will find you
     read_time: '9 min read',
     published_at: '2025-02-10',
     thumbnail_url: null,
+    specialization: 'Psychology & PPDT',
     content: `The PPDT lasts under 20 minutes. But in those 20 minutes, the assessors collect more usable data about your group dynamics than in any other single test. Here is what they are actually watching — and what most coaching institutes will never tell you.
 
 ## What happens in the room
@@ -1061,6 +1085,7 @@ The core insight: your job in the PPDT is not to win. It is to help the group su
     read_time: '7 min read',
     published_at: '2025-02-20',
     thumbnail_url: null,
+    specialization: 'Current Affairs & GK',
     content: `Current affairs is the part of SSB preparation that most people either over-prepare or completely ignore. I was in the second camp until three weeks before my CDS II examination date.
 
 This is the schedule I built. It is not glamorous. It worked.
@@ -1116,6 +1141,7 @@ That exchange lasted 12 minutes out of a 45-minute PI. It would not have been po
     read_time: '10 min read',
     published_at: '2025-03-01',
     thumbnail_url: null,
+    specialization: 'SSB Prep',
     content: `The Group Planning Exercise is given to your group as a physical scenario — a map, a situation, limited resources, multiple problems, a time constraint. You must discuss as a group and arrive at a solution.
 
 It sounds like a logistics problem. It is actually a leadership and communication assessment.

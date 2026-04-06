@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { specStyle } from '@/lib/data/specializations'
 
 interface ArticleCardProps {
   slug: string
@@ -10,6 +11,7 @@ interface ArticleCardProps {
   author: string
   read_time: string
   published_at: string
+  specialization?: string
 }
 
 
@@ -33,6 +35,7 @@ export default function ArticleCard({
   author,
   read_time,
   published_at,
+  specialization,
 }: ArticleCardProps) {
   return (
     <Link
@@ -40,13 +43,20 @@ export default function ArticleCard({
       className="group flex flex-col gap-3 py-5 px-2 transition-colors duration-150 hover:bg-[#F5F2EC]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A6B] rounded-sm"
       style={{ borderBottom: '1px solid rgba(201,168,76,0.2)' }}
     >
-      {/* Category */}
-      <span
-        className="text-xs font-semibold uppercase tracking-widest"
-        style={{ color: '#C9A84C' }}
-      >
-        {category}
-      </span>
+      {/* Category + Specialization */}
+      <div className="flex items-center gap-2 flex-wrap">
+        <span
+          className="text-xs font-semibold uppercase tracking-widest"
+          style={{ color: '#C9A84C' }}
+        >
+          {category}
+        </span>
+        {specialization && (
+          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold" style={specStyle(specialization)}>
+            {specialization}
+          </span>
+        )}
+      </div>
 
       {/* Title */}
       <h3
